@@ -11,6 +11,7 @@ const root = path.resolve(__dirname, '..');
 const publications = JSON.parse(fs.readFileSync(path.join(root, 'data/publications.json'), 'utf8'));
 const pilot = publications.find(paper => paper.id === 'pilot');
 const swan = publications.find(paper => paper.id === 'swan');
+const swanWorkshop = publications.find(paper => paper.id === 'swan-workshop');
 const output = process.env.SITE_CHECK_OUTPUT || path.join(os.tmpdir(), 'snowball-site-check');
 const group = process.env.SITE_CHECK_GROUP || 'all';
 assert(['all', 'layout', 'gallery'].includes(group), 'SITE_CHECK_GROUP must be all, layout, or gallery');
@@ -108,11 +109,24 @@ let browser;
       if (name === 'index' || name === 'publications') {
         const suffix = name === 'index' ? '-highlight' : '';
         const card = page.locator('#swan' + suffix);
-        assert.deepEqual(await card.locator('.venue').allTextContents(), [swan.venue, swan.full_version_venue]);
-        assert.equal(swan.full_version_venue, 'arXiv 2026 (full version)');
+        const badges = name === 'index' ? [swanWorkshop.venue, swan.venue] : [swan.venue];
+        assert.deepEqual(await card.locator('.venue').allTextContents(), badges);
+        assert.equal(swan.venue, 'arXiv 2026 (full version)');
         assert.equal(swan.links.paper, 'https://arxiv.org/abs/2611.28616');
         assert.equal(await card.getByRole('link', { name: 'Paper', exact: true }).getAttribute('href'), swan.links.paper);
         assert.equal(await page.locator('#pilot' + suffix + ' .venue').innerText(), 'arXiv 2026');
+      }
+      if (name === 'publications') {
+        const workshop = page.locator('[aria-labelledby="pub-2026"] #swan-workshop');
+        assert.equal(swanWorkshop.venue, 'NeurIPS 2026 Workshop');
+        assert.equal(swanWorkshop.links.paper, 'https://openreview.net/forum?id=wtyAZy5jr3');
+        assert.deepEqual(await workshop.locator('.venue').allTextContents(), [swanWorkshop.venue]);
+        assert.equal(await workshop.getByRole('link', { name: 'Paper', exact: true }).getAttribute('href'), swanWorkshop.links.paper);
+        assert.equal(await workshop.locator('h4').innerText(), swan.title);
+        assert.equal(await workshop.locator('.publication-authors').innerHTML(), await page.locator('#swan .publication-authors').innerHTML());
+        if ((width === 1440 && height === 1000) || (width === 390 && height === 844)) {
+          await workshop.screenshot({ path: path.join(output, `swan-workshop-${width}.png`) });
+        }
       }
       if (name === 'index') {
         const visibleNews = page.locator('.timeline-news-item:visible');
@@ -132,6 +146,7 @@ let browser;
         assert(news.some(text => text.includes('WestWorld:') && text.includes('Spotlight')));
         assert.equal(await page.locator('.timeline-news-item[data-swan-preview]').count(), 2);
         assert.equal(await page.locator('#news-swan-workshop a[href*="arxiv"]').count(), 0);
+        assert.equal(await page.locator('#news-swan-workshop .news-venue').getAttribute('href'), 'publications.html#swan-workshop');
         assert((await page.locator('#news-slow-fast-anomaly-detection').innerText()).includes('2026.09'));
         assert.equal(await page.locator('.selected-paper').filter({ hasText: 'ODESteer:' }).locator('.paper-role').innerText(), 'Second author');
         const toggle = page.locator('[data-news-toggle]');
@@ -161,7 +176,7 @@ let browser;
       }
       if (name === 'research') {
         const related = page.locator('.research-theme-card .related-work');
-        assert.equal(await related.locator('a[href$="#swan"]').innerText(), 'SWAN · ' + swan.full_version_venue);
+        assert.equal(await related.locator('a[href$="#swan"]').innerText(), 'SWAN · ' + swan.venue);
         assert.equal(await related.locator('a[href$="#pilot"]').innerText(), 'PILOT · ' + pilot.venue);
         if (width > 900) {
           const tops = await related.evaluateAll(items => items.map(item => item.getBoundingClientRect().top));
@@ -189,6 +204,9 @@ let browser;
         await page.locator('.about-interest-grid').screenshot({ path: path.join(output, 'about-bubbles-320.png') });
       }
       if (name === 'publications' && width === 1440 && height === 1000) {
+        const venues = await page.locator('[aria-labelledby="pub-2026"] .venue').allTextContents();
+        assert.deepEqual(venues, publications.filter(p => p.venue.includes('2026')).map(p => p.venue));
+        assert.equal(venues.indexOf(swanWorkshop.venue), venues.indexOf(swan.venue) + 1);
         await page.locator('.publication-year-group').last().screenshot({ path: path.join(output, 'earlier-desktop.png') });
         assert.deepEqual(await page.locator('[aria-labelledby="pub-earlier"] .venue').allTextContents(),
           ['arXiv 2020', 'VCIP 2019', 'ICIP 2019']);

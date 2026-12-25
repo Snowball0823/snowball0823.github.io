@@ -63,26 +63,28 @@ This run's reports and screenshots are in
 
 - The user requested a visible preview on 2026-10-26, with an author placeholder.
 - `SHOW_SWAN_PREVIEW` in `assets/js/main.js` controls the elements marked
-  `data-swan-preview`: News, selected work, the publication entry, and related work.
+  `data-swan-preview`: News, selected work, both publication entries, and related work.
 - Set that flag to `false` to hide them. Update the script version in the affected
   HTML pages when publishing a change so cached scripts do not show the old state.
 - This is a display switch, not privacy protection. HTML, JSON, and the figure
   remain accessible if deployed. To unpublish the material, remove those files
   or entries from the served site as well.
-- The venue label is `NeurIPS 2026 Workshop` and the metadata status is `workshop`.
-  Use the formal title `Fast World Planner: Advantage-Aware Action-Chunk Policy
-  for Online Planning` consistently in website HTML and publication metadata.
-  The full arXiv preprint and shorter workshop version share one publication
-  entry, but are distinct versions. Do not imply that the full version is the
-  accepted workshop paper.
+- Keep separate 2026 entries for the two versions of `Fast World Planner:
+  Advantage-Aware Action-Chunk Policy for Online Planning`:
+  - `#swan` is the full preprint, labeled `arXiv 2026 (full version)`. Its Paper
+    link is https://arxiv.org/abs/2611.28616. Research links to this entry.
+  - `#swan-workshop` is the shorter `NeurIPS 2026 Workshop` paper. Its Paper link is
+    https://openreview.net/forum?id=wtyAZy5jr3.
+- Order the 2026 publications by announcement date, newest first, as in News.
+  Keep the November SWAN workshop entry directly after the full preprint.
+- Selected Publications uses one SWAN card with both badges, workshop first.
+  Its Paper button links to the full arXiv version.
 - Keep Jiangtao Kong first and Yuchen Wang second, both marked `*` for equal
   contribution. Preserve the homepage's first-author wording.
-- Both publication cards show `NeurIPS 2026 Workshop` and
-  `arXiv 2026 (full version)`. Their Paper button uses `links.paper`,
-  https://arxiv.org/abs/2611.28616, for the full version only.
 - Separate November News entries announce the full arXiv preprint and the
   workshop acceptance. Only the preprint announcement links to arXiv; the
-  workshop announcement retains the project link.
+  workshop announcement links to `publications.html#swan-workshop`. Both
+  announcements retain the project link.
 - `links.code` remains null. Do not render a Code button until a public URL is
   supplied. The project URL comes from the manuscript.
 - The older October project introduction was consolidated into the November

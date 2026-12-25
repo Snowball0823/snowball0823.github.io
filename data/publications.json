@@ -47,9 +47,8 @@
     ],
     "equal_contributors": ["Jiangtao Kong", "Yuchen Wang"],
     "co_advisors": ["Lu Gan", "Tianyi Zhou", "Huajie Shao"],
-    "venue": "NeurIPS 2026 Workshop",
-    "full_version_venue": "arXiv 2026 (full version)",
-    "status": "workshop",
+    "venue": "arXiv 2026 (full version)",
+    "status": "preprint",
     "selected": true,
     "preview": true,
     "topic": "Model-Based Reinforcement Learning, Online Planning, Control",
@@ -57,6 +56,32 @@
     "figure": "assets/images/figures/swan-pipeline.png",
     "links": {
       "paper": "https://arxiv.org/abs/2611.28616",
+      "code": null,
+      "project": "https://swanfastworldplanner.github.io/"
+    }
+  },
+  {
+    "id": "swan-workshop",
+    "title": "Fast World Planner: Advantage-Aware Action-Chunk Policy for Online Planning",
+    "authors": [
+      "Jiangtao Kong",
+      "Yuchen Wang",
+      "Yandong Luo",
+      "Rongchao Xu",
+      "Guang Wang",
+      "Yanbing Mao",
+      "Lu Gan",
+      "Tianyi Zhou",
+      "Huajie Shao"
+    ],
+    "equal_contributors": ["Jiangtao Kong", "Yuchen Wang"],
+    "venue": "NeurIPS 2026 Workshop",
+    "status": "workshop",
+    "selected": false,
+    "preview": true,
+    "topic": "Model-Based Reinforcement Learning, Online Planning, Control",
+    "links": {
+      "paper": "https://openreview.net/forum?id=wtyAZy5jr3",
       "code": null,
       "project": "https://swanfastworldplanner.github.io/"
     }
@@ -80,6 +105,16 @@
       "paper": "https://openreview.net/forum?id=eGZ6YMFVzU",
       "code": null,
       "project": null
+    }
+  },
+  {
+    "title": "Lens: A Knowledge-Guided Foundation Model for Network Traffic",
+    "venue": "TMLR 2026",
+    "status": "published",
+    "selected": false,
+    "topic": "Foundation Models, Network Traffic",
+    "links": {
+      "paper": "https://openreview.net/forum?id=cGDwTgnJIR"
     }
   },
   {
@@ -107,6 +142,13 @@
     }
   },
   {
+    "title": "WestWorld: A Knowledge-Encoded Scalable Trajectory World Model for Diverse Robotics",
+    "venue": "ICLR 2026 Workshop",
+    "status": "workshop",
+    "selected": false,
+    "topic": "World Models"
+  },
+  {
     "title": "ODESteer: A Unified ODE-Based Steering Framework for LLM Alignment",
     "venue": "ICLR 2026",
     "status": "accepted",
@@ -127,16 +169,6 @@
     "links": {
       "paper": "https://openreview.net/forum?id=FYe66NLDkO",
       "code": "https://github.com/Snowball0823/YoooP"
-    }
-  },
-  {
-    "title": "Lens: A Knowledge-Guided Foundation Model for Network Traffic",
-    "venue": "TMLR 2026",
-    "status": "published",
-    "selected": false,
-    "topic": "Foundation Models, Network Traffic",
-    "links": {
-      "paper": "https://openreview.net/forum?id=cGDwTgnJIR"
     }
   },
   {
@@ -166,12 +198,5 @@
     "status": "published",
     "selected": false,
     "topic": "Computer Vision"
-  },
-  {
-    "title": "WestWorld: A Knowledge-Encoded Scalable Trajectory World Model for Diverse Robotics",
-    "venue": "ICLR 2026 Workshop",
-    "status": "workshop",
-    "selected": false,
-    "topic": "World Models"
   }
 ]
