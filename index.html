@@ -60,7 +60,7 @@
             <p>
               My research centers on continual learning: acquiring new capabilities while
               retaining previously learned knowledge. My work spans computer vision,
-              multimodal models, world models, and model-based reinforcement learning.
+              multimodal models, world models, and reinforcement learning for robotics.
             </p>
             <p>
               I am currently investigating
@@ -146,7 +146,7 @@
             <article>
               <span class="experience-period">Oct 2019 - Apr 2020</span>
               <h3>Pensees</h3>
-              <p class="experience-role">Algorithm Researcher</p>
+              <p class="experience-role">Algorithm Research Intern</p>
             </article>
             <article>
               <span class="experience-period">Jul 2018 - Jul 2019</span>
@@ -165,9 +165,13 @@
               <span class="timeline-rail-mark" aria-hidden="true"></span>
               <span>2026</span>
             </div>
+            <article class="timeline-news-item" id="news-pilot">
+              <span class="timeline-node" aria-hidden="true"></span>
+              <p><time class="news-date" datetime="2026-12">2026.12</time>Co-first-author paper <strong>"PILOT: Parallel Domain Critics for Efficient Online Multitask Reinforcement Learning across Robots"</strong> is now available as an <a class="news-venue inline-link" href="https://arxiv.org/abs/2612.34892" target="_blank" rel="noreferrer">arXiv preprint</a>.</p>
+            </article>
             <article class="timeline-news-item" id="news-swan-arxiv" data-swan-preview hidden>
               <span class="timeline-node" aria-hidden="true"></span>
-              <p><time class="news-date" datetime="2026-11">2026.11</time>First-author paper <strong>"Fast World Planner: Advantage-Aware Action-Chunk Policy for Online Planning"</strong> is now available in full as an <a class="news-venue inline-link" href="https://arxiv.org/abs/2611.28616" target="_blank" rel="noreferrer">arXiv preprint</a>. <a class="inline-link" href="https://swanfastworldplanner.github.io/" target="_blank" rel="noreferrer">Explore SWAN in action.</a></p>
+              <p><time class="news-date" datetime="2026-11">2026.11</time>First-author paper <strong>"Fast World Planner: Advantage-Aware Action-Chunk Policy for Online Planning"</strong> (full version) is now available as an <a class="news-venue inline-link" href="https://arxiv.org/abs/2611.28616" target="_blank" rel="noreferrer">arXiv preprint</a>. <a class="inline-link" href="https://swanfastworldplanner.github.io/" target="_blank" rel="noreferrer">Explore SWAN in action.</a></p>
             </article>
             <article class="timeline-news-item" id="news-swan-workshop" data-swan-preview hidden>
               <span class="timeline-node" aria-hidden="true"></span>
@@ -251,6 +255,26 @@
             <a class="button light" href="publications.html">All Publications</a>
           </div>
           <div class="selected-list">
+            <article class="selected-paper paper-featured" id="pilot-highlight">
+              <figure class="paper-figure paper-figure-light">
+                <a href="assets/images/figures/pilot-pipeline.png" target="_blank" rel="noreferrer" aria-label="View the PILOT method figure at full resolution">
+                  <img src="assets/images/figures/pilot-pipeline.png" width="2400" height="1104" alt="PILOT groups related robot tasks into domains. Each domain has its own encoder and critics, and all critics guide one shared actor." loading="lazy" decoding="async">
+                </a>
+              </figure>
+              <div class="paper-content">
+                <div class="paper-topline">
+                  <span class="venue">arXiv 2026</span>
+                  <span class="paper-topic">Online Multitask RL · Robot Learning</span>
+                </div>
+                <h3>PILOT: Parallel Domain Critics for Efficient Online Multitask Reinforcement Learning across Robots</h3>
+                <p>PILOT trains one policy across robots. Each group of related tasks shares its own critics to reduce interference between groups. Task-wise Gaussian regularization stabilizes value estimates.</p>
+                <p>PILOT matched the strongest baseline’s final score 4.2× faster on 200 MMBench tasks and 6.0× faster on 15 tasks across six robots.</p>
+                <span class="paper-role">Co-first author</span>
+                <div class="paper-links">
+                  <a href="https://arxiv.org/abs/2612.34892" target="_blank" rel="noreferrer">Paper</a>
+                </div>
+              </div>
+            </article>
             <article class="selected-paper paper-featured" id="swan-highlight" data-swan-preview hidden>
               <figure class="paper-figure paper-figure-light">
                 <a href="assets/images/figures/swan-pipeline.png" target="_blank" rel="noreferrer" aria-label="View the SWAN method figure at full resolution">
@@ -260,14 +284,15 @@
               <div class="paper-content">
                 <div class="paper-topline">
                   <span class="venue">NeurIPS 2026 Workshop</span>
+                  <span class="venue">arXiv 2026 (full version)</span>
                   <span class="paper-topic">Model-Based RL · Control</span>
                 </div>
                 <h3>Fast World Planner: Advantage-Aware Action-Chunk Policy for Online Planning</h3>
-                <p>SWAN models complete action chunks with a mixture-of-factor-analyzers policy, capturing multiple action modes and correlations across time and action dimensions.</p>
-                <p>Combines k-MPPI with Advantage-Guided Proposal Optimization to improve policy guidance and reduce planning refinement iterations while preserving planner alignment.</p>
+                <p>SWAN speeds up online planning by learning to propose whole action sequences. Its k-MPPI planner refines distinct modes, forming a multimodal distribution that an MFA action-chunk policy learns to sample.</p>
+                <p>Advantage-Guided Proposal Optimization (APO) uses rollout advantages to improve the training target. On HumanoidBench, SWAN achieved 13.9% higher mean return than PO-MPC with 50% fewer MPPI iterations.</p>
                 <span class="paper-role">First author</span>
                 <div class="paper-links">
-                  <a href="https://arxiv.org/abs/2611.28616" target="_blank" rel="noreferrer">arXiv (full version)</a>
+                  <a href="https://arxiv.org/abs/2611.28616" target="_blank" rel="noreferrer" title="Full version on arXiv">Paper</a>
                   <a href="https://swanfastworldplanner.github.io/" target="_blank" rel="noreferrer">Project</a>
                 </div>
               </div>
@@ -302,8 +327,8 @@
                   <span class="paper-topic">World Models · Robotics</span>
                 </div>
                 <h3>WestWorld: A Knowledge-Encoded Scalable Trajectory World Model for Diverse Robotic Systems</h3>
-                <p>Builds a knowledge-encoded trajectory world model for dynamics prediction across diverse robotic systems.</p>
-                <p>Uses system-aware mixture-of-experts and structural embeddings to scale across robot morphologies and improve trajectory prediction and model-based control.</p>
+                <p>WestWorld encodes each robot’s kinematic tree to relate states and actions to body parts. A system-aware mixture of experts limits interference between robots during pretraining across 89 environments.</p>
+                <p>On three unseen systems, WestWorld achieved 38–50% lower normalized MSE than TrajWorld for 100-step zero-shot predictions.</p>
                 <span class="paper-role">Co-first author</span>
                 <div class="paper-links">
                   <a href="https://arxiv.org/abs/2603.14392" target="_blank" rel="noreferrer">Paper</a>

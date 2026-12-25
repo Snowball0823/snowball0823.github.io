@@ -1,5 +1,37 @@
 [
   {
+    "id": "pilot",
+    "title": "PILOT: Parallel Domain Critics for Efficient Online Multitask Reinforcement Learning across Robots",
+    "authors": [
+      "Yuchen Wang",
+      "Jiangtao Kong",
+      "Yandong Luo",
+      "Fujie Zhang",
+      "Xiaochang Li",
+      "Junzhou Chen",
+      "Hongjue Zhao",
+      "Tianyi Zhou",
+      "Chuhang Zou",
+      "Lu Gan",
+      "Huajie Shao"
+    ],
+    "equal_contributors": [
+      "Yuchen Wang",
+      "Jiangtao Kong"
+    ],
+    "venue": "arXiv 2026",
+    "status": "preprint",
+    "selected": true,
+    "topic": "Online Multitask RL, Robot Learning",
+    "summary": "PILOT trains one policy across robots. Each group of related tasks shares its own critics to reduce interference between groups. Task-wise Gaussian regularization stabilizes value estimates.",
+    "figure": "assets/images/figures/pilot-pipeline.png",
+    "links": {
+      "paper": "https://arxiv.org/abs/2612.34892",
+      "code": null,
+      "project": null
+    }
+  },
+  {
     "id": "swan",
     "title": "Fast World Planner: Advantage-Aware Action-Chunk Policy for Online Planning",
     "authors": [
@@ -16,15 +48,15 @@
     "equal_contributors": ["Jiangtao Kong", "Yuchen Wang"],
     "co_advisors": ["Lu Gan", "Tianyi Zhou", "Huajie Shao"],
     "venue": "NeurIPS 2026 Workshop",
+    "full_version_venue": "arXiv 2026 (full version)",
     "status": "workshop",
     "selected": true,
     "preview": true,
     "topic": "Model-Based Reinforcement Learning, Online Planning, Control",
-    "summary": "SWAN combines a mixture-of-factor-analyzers action-chunk policy with advantage-guided proposal optimization to improve policy guidance and reduce MPPI refinement iterations.",
+    "summary": "SWAN uses k-MPPI to form a multimodal distribution over action sequences. An MFA policy learns this distribution, and APO improves its training target using rollout advantages to reduce online refinement.",
     "figure": "assets/images/figures/swan-pipeline.png",
     "links": {
-      "paper": null,
-      "arxiv": "https://arxiv.org/abs/2611.28616",
+      "paper": "https://arxiv.org/abs/2611.28616",
       "code": null,
       "project": "https://swanfastworldplanner.github.io/"
     }
@@ -104,35 +136,33 @@
     "selected": false,
     "topic": "Foundation Models, Network Traffic",
     "links": {
-      "paper": "https://openreview.net/forum?id=cGDwTgnJIR",
-      "code": "https://github.com/V-Enzo/Lens-foundation-model-for-network-traffic",
-      "arxiv": "https://arxiv.org/abs/2402.03646"
+      "paper": "https://openreview.net/forum?id=cGDwTgnJIR"
     }
   },
   {
     "title": "Hybrid Memory Replay: Blending Real and Distilled Data for Class Incremental Learning",
-    "venue": "arXiv",
+    "venue": "arXiv 2024",
     "status": "preprint",
     "selected": false,
     "topic": "Continual Learning"
   },
   {
     "title": "DSAM: A Distance Shrinking with Angular Marginalizing Loss for High Performance Vehicle Re-Identification",
-    "venue": "arXiv",
+    "venue": "arXiv 2020",
     "status": "preprint",
     "selected": false,
     "topic": "Representation Learning"
   },
   {
     "title": "Global and Local Deep Feature Representation Fusion for Vehicle Re-Identification",
-    "venue": "VCIP",
+    "venue": "VCIP 2019",
     "status": "published",
     "selected": false,
     "topic": "Computer Vision"
   },
   {
     "title": "Spatial Temporal Attentional Glimpse for Human Activity Classification in Video",
-    "venue": "ICIP",
+    "venue": "ICIP 2019",
     "status": "published",
     "selected": false,
     "topic": "Computer Vision"

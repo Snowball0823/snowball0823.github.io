@@ -43,10 +43,15 @@ assets/images/photography/gallery/
 *.raw
 *.heic
 
+# Application PDFs can include a personal phone number. Only the original
+# English and Chinese PDFs are tracked.
+/resume/Snowball_Resume_*.pdf
+!/resume/Snowball_Resume_ZH.pdf
+
 # Resume tools, intermediate build files, and original personal drafts (local only).
-# Final PDFs directly under resume/ are intentionally tracked for GitHub Pages.
 /resume/.tools/
 /resume/.archive/
+/resume/source/application.local.tex
 /resume/source/build/
 /resume/source/*.aux
 /resume/source/*.out

@@ -1,0 +1,17 @@
+\newcommand{\jobtarget}{Seeking a full-time \textbf{Research Scientist} role in continual learning for multimodal models or robots.}
+\renewcommand{\cvInterests}{Continual Learning, Multimodal LLMs, Memory-Efficient Replay, Transfer Learning, Continual RL}
+\renewcommand{\cvWestWorld}{Proposed and \textbf{pretrained} a trajectory world model on data from \textbf{\mbox{89 environments}}.
+  To enable \textbf{cross-robot transfer}, encoded each robot's kinematic tree and used a \textbf{system-aware mixture of experts} to limit interference between robots.
+  On three unseen systems, WestWorld achieved \textbf{\mbox{38--50\%} lower normalized MSE} than TrajWorld for \textbf{100-step zero-shot predictions}.}
+\renewcommand{\cvSwan}{Proposed a \textbf{model-based RL framework} for faster online planning. An \textbf{MFA action-chunk policy} models the multimodal distribution over action sequences refined by \mbox{k-MPPI}.
+  Advantage-Guided Proposal Optimization (\textbf{APO}) uses rollout advantages to improve this distribution before fitting the policy.
+  SWAN achieved \textbf{13.9\% higher mean return} than PO-MPC on HumanoidBench with \textbf{50\% fewer MPPI iterations} and demonstrated \textbf{zero-shot sim-to-real} velocity tracking on a \mbox{Unitree Go2}.}
+\renewcommand{\cvPilotItem}{}
+\renewcommand{\cvTrackingGoal}{The goal is to study how a humanoid can reuse learned motions to acquire new skills through \textbf{continual reinforcement learning} while \textbf{retaining earlier skills}.}
+\renewcommand{\cvYoooP}{Proposed an \textbf{exemplar-free} method for class-incremental learning that replays \textbf{one optimized \mbox{prototype} per class}.
+  Used \textbf{attentional mean shift} to move each prototype from the class mean toward a high-density region of feature space.
+  Optimized its cosine similarity with embeddings from that class to form compact, well-separated clusters.}
+\renewcommand{\cvHybridMethod}{Proposed \textbf{Continual Data Distillation} to synthesize images using a sliding window of checkpoints from one training run.
+  Added real images one at a time, choosing the one that most reduced the distillation loss.}
+\renewcommand{\cvEca}{Proposed \textbf{continual alignment} for \textbf{pretrained multimodal LLMs} to retain prior knowledge as visual topics change.
+  Adapted BLIP-2's Q-Former with \ecaModules{} \textbf{without storing past images}.}

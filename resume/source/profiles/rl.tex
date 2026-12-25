@@ -1,0 +1,15 @@
+\newcommand{\jobtarget}{Seeking a full-time \textbf{Research Scientist} role in world models or reinforcement learning.}
+\renewcommand{\cvInterests}{World Models, Model-Based RL, Online Multitask RL, Multimodal LLMs, Continual Learning}
+\renewcommand{\cvWestWorld}{Proposed a \textbf{trajectory world model} that encodes each robot's kinematic tree and routes predictions through system-specific mixtures of dynamics experts to limit interference during \textbf{pretraining across 89 environments}.
+  Given 50 steps of history, WestWorld achieved \textbf{38--50\% lower normalized MSE} than TrajWorld on \textbf{100-step zero-shot forecasts} for three unseen systems.}
+\renewcommand{\cvSwan}{Proposed a \textbf{model-based RL framework} for faster planning with a mixture of factor analyzers (\textbf{MFA}) policy that learns the multimodal \mbox{$H$-step} proposals of \textbf{\mbox{k-MPPI}}.
+  Advantage-Guided Proposal Optimization (\textbf{APO}) uses rollout advantages to improve the target while keeping the policy close to the planner.
+  SWAN achieved \textbf{13.9\% higher mean return} than PO-MPC on HumanoidBench with \textbf{50\% fewer MPPI iterations} and transferred \textbf{zero-shot} to a \mbox{Unitree Go2} for velocity tracking.}
+\renewcommand{\cvPilot}{Proposed \textbf{Parallel Domain Critics} for \textbf{online multitask RL}. Domain-specific critics guide a shared actor without conflicting value updates across domains. Task-wise isotropic Gaussian regularization stabilizes critic training.
+  PILOT matched BRC's final score with \textbf{75\% fewer environment steps} on 200 MMBench tasks and MR.Q's \textbf{6.0$\times$ faster} on 15 robotics tasks.}
+\renewcommand{\cvTrackingGoal}{The goal is to test whether reusing a motion tracking policy improves \textbf{sample efficiency} and skill retention in \textbf{continual reinforcement learning}.}
+\renewcommand{\cvYoooP}{Proposed \textbf{prototype replay} for class-incremental learning without storing past images.
+  Refined \textbf{one prototype per class} using attentional mean shift, then optimized its cosine similarity with embeddings from the same class.}
+\renewcommand{\cvEca}{Proposed \textbf{continual alignment} to adapt \textbf{pretrained multimodal LLMs} to changing visual topics while retaining performance on earlier tasks.
+  Used \ecaModules{} to update BLIP-2's Q-Former without storing past images.}
+\renewcommand{\cvSkills}{\languageSkills\simulationSkills\robotSkills}

@@ -1,0 +1,17 @@
+\newcommand{\jobtarget}{Seeking a full-time \textbf{Research Scientist} role in robotics or embodied AI.}
+\renewcommand{\cvInterests}{Robot Learning, Whole-Body Control, Sim-to-Real Transfer, World Models, Continual RL}
+\renewcommand{\cvResearchTitle}{Robot Learning and Whole-Body Control}
+\renewcommand{\cvWestWorld}{Proposed a trajectory world model with \textbf{kinematic tree embeddings} and robot-specific expert weights to reduce interference during \textbf{pretraining across 89 environments}.
+  Achieved \textbf{38--50\% lower normalized MSE} than TrajWorld on \textbf{100-step zero-shot forecasts} for three unseen systems. MPPI used the distilled model, fine-tuned in simulation, to guide a \textbf{physical Unitree~Go1} toward a target.}
+\renewcommand{\cvSwan}{Proposed a \textbf{model-based RL framework} for faster planning in which \textbf{\mbox{k-MPPI}} refines distinct motion plans and an \textbf{MFA action-chunk policy} learns how joints coordinate over time in each plan.
+  Advantage-Guided Proposal Optimization (\textbf{APO}) uses rollout advantages to improve the policy's training target.
+  Achieved \textbf{13.9\% higher mean return} than PO-MPC on HumanoidBench with \textbf{50\% fewer MPPI iterations} and demonstrated \textbf{zero-shot sim-to-real} velocity tracking on a \textbf{physical \mbox{Unitree Go2}}.}
+\renewcommand{\cvPilot}{Proposed \textbf{Parallel Domain Critics} to train one policy across humanoids, quadrupeds, and a robot arm via \textbf{online multitask RL}.
+  Across \textbf{15 tasks and six robots}, PILOT achieved \textbf{92\% of single-task return} versus 48\% for MR.Q.
+  Built a Python/C++ interface for policy inference and validated closed-loop control on the \textbf{Unitree~G1 and Go2 in simulation}.}
+\renewcommand{\cvTrackingGoal}{Training the controller to follow human motions retargeted to the G1's 29 joints. The goal is to reuse this controller as the robot learns new tasks.}
+\renewcommand{\cvYoooP}{Proposed replaying \textbf{one prototype per class} to learn new visual categories \textbf{without storing past images}.
+  Used attentional mean shift to move each prototype toward a dense cluster, then optimized its cosine similarity with features from the same class.}
+\renewcommand{\cvEca}{Proposed \textbf{continual alignment} to adapt \textbf{pretrained multimodal LLMs} to new visual topics without forgetting earlier ones.
+  Updated BLIP-2's Q-Former with \ecaModules{} \textbf{without storing past images}.}
+\renewcommand{\cvSkills}{\robotSkills\simulationSkills\languageSkills}

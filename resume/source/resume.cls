@@ -128,12 +128,15 @@
   \progressbar[heightr=1, width=#1, borderwidth=0pt, roundnessr=0.45, filledcolor=green!40, subdivisions=1]{#3}
 }
 
+\newcommand{\resumeContactSep}{1.5ex}
+\newcommand{\resumeRoleSep}{0.85ex}
+
 \newcommand{\basicInfo}[1]{
   \centerline{\sffamily\large{#1}}
-  \vspace{1.5ex}
+  \vspace{\resumeContactSep}
 }
 
 \newcommand{\role}[2]{
   {\par \textit{#1} ~ #2 \par}
-  \vspace{0.85ex}
+  \vspace{\resumeRoleSep}
 }

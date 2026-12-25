@@ -2984,9 +2984,28 @@ h1 {
   gap: 8px;
 }
 
+@media (min-width: 901px) {
+  /* Share the heading, description, list and related-work rows across themes. */
+  @supports (grid-template-rows: subgrid) {
+    .research-theme-card {
+      grid-row: span 4;
+      grid-template-rows: subgrid;
+    }
+
+    .related-work {
+      align-self: start;
+    }
+  }
+
+  .related-work div {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 .related-work a {
-  display: inline-flex;
-  align-items: center;
+  display: inline-block;
+  text-wrap: balance;
   min-height: 30px;
   border: 1px solid rgba(244, 240, 232, 0.12);
   border-radius: 13px;
@@ -3011,7 +3030,7 @@ h1 {
   color: #ff7a7a;
   font-size: 11px;
   font-weight: 800;
-  margin-left: 4px;
+  white-space: nowrap;
 }
 
 .current-research-section {

@@ -1,5 +1,6 @@
 .DEFAULT_GOAL := all
-.PHONY: all en zh check-tools clean
+PROFILES := general_app robotics rl cl mle
+.PHONY: all en zh jobs $(PROFILES) check-tools clean
 .DELETE_ON_ERROR:
 
 # Use the project-local toolchain when present; otherwise use the system PATH.
@@ -38,9 +39,23 @@ $(BUILD_DIR):
 $(BUILD_DIR)/resume_en.pdf: resume_en.tex $(STYLE_DEPS) | check-tools $(BUILD_DIR)
 	"$(LATEXMK)" $(LATEX_FLAGS) resume_en.tex
 
+# Keep the application filenames distinct from the public CV.
+jobs: $(PROFILES)
+general_app: PROFILE_NAME := General_App
+robotics: PROFILE_NAME := Robotics
+rl: PROFILE_NAME := RL
+cl: PROFILE_NAME := CL
+mle: PROFILE_NAME := MLE
+
+# Rebuild applications even when the optional local details have been removed.
+$(PROFILES): %: resume_en.tex profiles/%.tex $(STYLE_DEPS) | check-tools $(BUILD_DIR)
+	"$(LATEXMK)" $(LATEX_FLAGS) -g -jobname=resume_en_$* -usepretex='\def\cvprofile{$*}' resume_en.tex
+	mv -f "$(BUILD_DIR)/resume_en_$*.pdf" "../Snowball_Resume_$(PROFILE_NAME).pdf"
+
 $(BUILD_DIR)/resume_zh.pdf: resume_zh.tex resume_chinese.sty $(STYLE_DEPS) | check-tools $(BUILD_DIR)
 	"$(LATEXMK)" $(LATEX_FLAGS) resume_zh.tex
 
 # Never touch the published PDFs in resume/ or unrelated PDFs in this directory.
+DOCUMENTS := resume_en resume_zh $(addprefix resume_en_,$(PROFILES))
 clean:
-	$(RM) $(addprefix $(BUILD_DIR)/resume_en.,aux fdb_latexmk fls log out synctex.gz xdv pdf) $(addprefix $(BUILD_DIR)/resume_zh.,aux fdb_latexmk fls log out synctex.gz xdv pdf)
+	$(RM) $(foreach doc,$(DOCUMENTS),$(addprefix $(BUILD_DIR)/$(doc).,aux fdb_latexmk fls log out synctex.gz xdv pdf))

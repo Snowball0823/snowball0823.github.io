@@ -7,31 +7,80 @@
 \usepackage{linespacing_fix}
 \usepackage{cite}
 \usepackage{xcolor}
-\DeclareMathSizes{9.5}{9}{7}{5}
+\pdfstringdefDisableCommands{\def\faBriefcase{}\def\faSearch{}}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}
 
-\newcommand{\publicationdetails}[1]{%
-  {\fontsize{9.5}{11}\selectfont\color{black!72}#1\par}%
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\renewcommand{\resumeContactSep}{0pt}
+\renewcommand{\resumeRoleSep}{0.1ex}
+\titlespacing*{\section}{0pt}{1.05ex}{1.35ex}
+\titlespacing*{\subsection}{0pt}{1.05ex}{0.25ex}
+\setlist[itemize]{leftmargin=1.5pc, topsep=0.1em, itemsep=0.35em,
+  parsep=0pt, partopsep=0pt, beginpenalty=10000}
+
+\newcommand{\projectlink}[1]{~\href{#1}{\textcolor[HTML]{1F4E79}{\small[Project]}}}
+
+% Public defaults. Application profiles override only the role-specific copy.
+\newcommand{\cvInterests}{Continual Learning, Multimodal LLMs, World Models, Reinforcement Learning, Whole-Body Control}
+\newcommand{\cvResearchTitle}{World Models and Reinforcement Learning}
+\newcommand{\cvWestWorld}{Proposed a trajectory world model with \textbf{kinematic tree embeddings} to represent different robot bodies and a \textbf{system-aware mixture of experts} to reduce interference during \textbf{pretraining across 89 environments}.
+  On three unseen systems, WestWorld achieved \textbf{38--50\% lower normalized MSE} than TrajWorld for \textbf{100-step zero-shot predictions}.}
+\newcommand{\cvSwan}{Proposed a \textbf{model-based RL framework} for faster online planning with \textbf{\mbox{k-MPPI}} to refine a multimodal distribution over action sequences and an \textbf{MFA action-chunk policy} to learn it.
+  Advantage-Guided Proposal Optimization (\textbf{APO}) uses rollout advantages to improve the policy target.
+  SWAN achieved \textbf{13.9\% higher mean return} than PO-MPC on HumanoidBench with \textbf{50\% fewer MPPI iterations} and demonstrated \textbf{zero-shot sim-to-real} velocity tracking on a \mbox{Unitree Go2}.}
+\newcommand{\cvPilot}{Proposed \textbf{Parallel Domain Critics} for \textbf{online multitask RL} across robots. Each group of related tasks has its own critics to reduce interference while training one policy.
+  Task-wise Gaussian regularization stabilizes value estimates. PILOT matched BRC's final score \textbf{4.2$\times$ faster} on 200 MMBench tasks and MR.Q's \textbf{6.0$\times$ faster} on 15 tasks across six robots.}
+\newcommand{\cvPilotItem}{\item \textbf{PILOT.} \cvPilot}
+\newcommand{\cvTrackingGoal}{The goal is to reuse the motion tracker across tasks so the robot can learn new skills through \textbf{continual reinforcement learning} without forgetting earlier ones.}
+\newcommand{\cvYoooP}{Proposed an \textbf{exemplar-free} class-incremental learning method that replays \textbf{one prototype per class}.
+  Used attentional mean shift to move prototypes toward dense regions of feature space, then optimized cosine similarity to separate the classes.}
+\newcommand{\cvHybridMethod}{Proposed a \textbf{hybrid replay buffer} that pairs distilled images with real ones chosen to minimize distillation loss.}
+\newcommand{\ecaModules}{Mixture of Query, Fisher Dynamic Expansion, and \mbox{Dictionary} \mbox{Replay}}
+\newcommand{\cvEca}{Proposed \textbf{continual alignment} to adapt \textbf{pretrained multimodal LLMs} to new visual topics while mitigating catastrophic forgetting.
+  Updated \mbox{BLIP-2's} Q-Former with \ecaModules{} without storing past images.}
+\newcommand{\skill}[2]{\item \makebox[11.5em][l]{\textbf{#1}}#2}
+\newcommand{\languageSkills}{\skill{Programming Languages}{Python, C++, C}}
+\newcommand{\robotSkills}{\skill{Robotics}{Unitree G1, Unitree Go2}}
+\newcommand{\simulationSkills}{\skill{Simulation}{NVIDIA Isaac Lab, MuJoCo, mjlab}}
+\newcommand{\cvSkills}{\languageSkills\robotSkills\simulationSkills}
+
+\ifdefined\cvprofile
+  \InputIfFileExists{application.local.tex}{}{}
+  \input{profiles/\cvprofile.tex}
+\fi
+
+% Keep each title with its author and venue lines across page breaks.
+\newcommand{\publication}[4]{%
+  \item \begin{minipage}[t]{\linewidth}
+    \raggedright
+    \textbf{\href{#1}{#2}}.\par
+    \vspace{1.5pt}
+    {\small\color{black!72}#3~\mbox{(\textit{#4})}\par}
+  \end{minipage}%
 }
 
 \begin{document}
 \pagenumbering{gobble}
 \hypersetup{hidelinks}
+\raggedbottom
 
 \name{Jiangtao Kong}
 
 \basicInfo{
-  \email{jkong01@wm.edu} \textperiodcentered\ 
-  \phone{(+1) 571-342-9998} \textperiodcentered\ 
-  % \github[GitHub]{https://github.com/Snowball0823} \textperiodcentered\
-  \homepage[Homepage]{https://snowball0823.github.io}  \textperiodcentered\
+  \email{jkong01@wm.edu} \textperiodcentered\
+  \ifdefined\cvPhone\phone{\cvPhone} \textperiodcentered\ \fi
+  \homepage[Homepage]{https://snowball0823.github.io} \textperiodcentered\
   \linkedin[LinkedIn]{https://www.linkedin.com/in/johnson-kong-b824a4295}
-  }
+}
 
-\begingroup
-\titlespacing*{\section}{0pt}{1.8ex}{0.9ex}
-\titlespacing*{\subsection}{0pt}{0.9ex}{0.3ex}
+\setstretch{0.95}
+\ifdefined\jobtarget
+  \section{\faSearch\ Career Objective}
+  \jobtarget\par
+\fi
 
-\vspace{-0.25cm}
 \section{\faGraduationCap\ Education}
 
 \datedsubsection{\textbf{William \& Mary}, Williamsburg, VA}{09/2021 -- Present}
@@ -41,98 +90,125 @@
 \datedsubsection{\textbf{Beijing University of Technology}, Beijing, China}{09/2015 -- 07/2019}
 \textit{B.Eng. in Electronic Information Engineering}
 
-
-\vspace{-0.25cm}
 \section{\faBookmark\ Research Interests}
 
-\begin{itemize}[topsep=0pt, partopsep=0pt, parsep=0pt]
-  \item Continual Learning, Multimodal Alignment, Model-Based RL, Humanoid Whole-Body Control
-\end{itemize}
-\endgroup
+\cvInterests
 
-
-\vspace{-0.25cm}
-\section{\faFileText\ Selected Publications \& Manuscripts}
-
-\begin{itemize}[itemsep=2pt, parsep=0pt]
-  \small
-  \item \textbf{Fast World Planner: Advantage-Aware Action-Chunk Policy for Online Planning}.\\[0.5pt]
-  \publicationdetails{
-  \textbf{Jiangtao Kong}, et al.
-  (\textit{NeurIPS 2026 Workshop; submitted to ICLR 2027})}
-
-  \item \textbf{ECA: Efficient Continual Alignment for Open-Ended Image-to-Text Generation}.\\[0.5pt]
-  \publicationdetails{
-  \textbf{Jiangtao Kong}, et al.
-  (\textit{ICML 2026})}
-
-  \item \textbf{WestWorld: A Knowledge-Encoded Scalable Trajectory World Model for Diverse Robotic Systems}.\\[0.5pt]
-  \publicationdetails{
-  Yuchen Wang$^*$, \textbf{Jiangtao Kong}$^*$, et al.
-  (\textit{ICML 2026 Spotlight})}
-
-  \item \textbf{ODESteer: A Unified ODE-Based Steering Framework for LLM Alignment}.\\[0.5pt]
-  \publicationdetails{
-  Hongjue Zhao$^*$, Haosen Sun$^*$, \textbf{Jiangtao Kong}, et al.
-  (\textit{ICLR 2026})}
-
-  \item \textbf{YoooP: You Only Optimize One Prototype per Class for Non-Exemplar Incremental Learning}.\\[0.5pt]
-  \publicationdetails{
-  \textbf{Jiangtao Kong}, et al.
-  (\textit{TMLR 2025})}
-
-  \item \textbf{Hybrid Memory Replay: Blending Real and Distilled Data for Class Incremental Learning}.\\[0.5pt]
-  \publicationdetails{
-  \textbf{Jiangtao Kong}, et al.
-  (\textit{arXiv 2024})}
-\end{itemize}
-\vspace{-0.5em}
-{\small $^*$Equal contribution.}
-
-
-\vspace{-0.25cm}
 \section{\faUsers\ Research Experience}
 
-\begingroup
-\setstretch{1}
-\titlespacing*{\subsection}{0pt}{1.6ex}{0.5ex}
-\setlist[itemize]{topsep=0.1em, leftmargin=1.5pc}
-
-\datedsubsection{\textbf{World Models and Reinforcement Learning}}{2025 -- Present}
+\datedsubsection{\textbf{\cvResearchTitle}}{2025 -- Present}
 \role{\textbf{Doctoral Research}}{William \& Mary}
-\begin{itemize}[parsep=0.35ex]
-  \item \textbf{WestWorld.} Co-developed a knowledge-encoded trajectory world model for dynamics prediction and model-based control across diverse robotic systems.
-  \item \textbf{SWAN.} Developed action-chunk policies and advantage-guided proposal optimization for efficient online planning, using 50\% fewer MPPI refinement iterations across 31 continuous-control tasks. Demonstrated zero-shot sim-to-real transfer to a physical Unitree Go2 for stable velocity tracking.
-  \item \textbf{Ongoing: Continual RL.} Investigating humanoid whole-body control through sequential task learning, focusing on skill transfer, sample efficiency, and retention of previously learned skills.
-\end{itemize}
-
-\datedsubsection{\textbf{JPMorgan Chase \& Co.}, New York, NY}{06/2024 -- 08/2024; 09/2024 -- 12/2024}
-\role{\textbf{Summer Research Associate / Part-time Researcher}}{Leader: Shaohan Hu}
-\begin{itemize}[parsep=0.35ex]
-  \item Proposed \textbf{ECA} for continual alignment in pretrained vision-language models, combining query mixing, Fisher-guided adapter expansion, and dictionary replay.
-  \item Built four topic-shifted image captioning and VQA benchmarks to evaluate adaptation and forgetting in open-ended image-to-text generation.
+\begin{itemize}
+  \item \textbf{WestWorld.} \cvWestWorld\projectlink{https://westworldrobot.github.io/}
+  \item \textbf{SWAN.} \cvSwan\projectlink{https://swanfastworldplanner.github.io/}
+  \cvPilotItem
+  \item \textbf{Continual Robot Learning (ongoing).} Extending SWAN to \textbf{whole-body \mbox{motion tracking}} in \mbox{Unitree G1} simulations.
+    \cvTrackingGoal
 \end{itemize}
 
 \datedsubsection{\textbf{Continual Learning}}{2023 -- Present}
 \role{\textbf{Doctoral Research}}{William \& Mary}
-\begin{itemize}[parsep=0.35ex]
-  \item \textbf{YoooP.} Developed attentional mean-shift prototype optimization to reduce inter-class interference, enabling class-incremental learning by replaying one prototype per class without storing old images.
-  \item \textbf{Hybrid Memory Replay.} Combined checkpoint-based data distillation with complementary real-exemplar selection to mitigate catastrophic forgetting under a limited replay memory budget.
+\begin{itemize}
+  \item \textbf{YoooP.} \cvYoooP{}
+    In the 10-phase zero-base setting, YoooP improved average incremental accuracy over PASS by \textbf{13.57\% on CIFAR-100} and \textbf{33.82\% on \mbox{TinyImageNet}}.
+  \item \textbf{Hybrid Memory Replay.} \cvHybridMethod{}
+    With 10 real and 10 distilled images per class, FOSTER's final \mbox{TinyImageNet} accuracy rose from 52.70\% to \textbf{56.93\%} over 10 phases with no base classes.
 \end{itemize}
-\endgroup
 
-% \datedsubsection{\textbf{Pensees}, Beijing, China}{10/2019 -- 04/2020}
-% \role{\textbf{Algorithm Research Intern}}{Leader: Shengmei Shen}
-% \begin{itemize}[parsep=0.35ex]
-%   \item Worked on vehicle re-identification, contributing to feature representation learning and metric-learning-based recognition systems.
-% \end{itemize}
+\section{\faBriefcase\ Work Experience}
 
+\datedsubsection{\textbf{JPMorgan Chase \& Co.}, New York, NY}{06/2024 -- 12/2024}
+\role{\textbf{Summer Research Associate / Part-time Researcher}}{Supervised by Shaohan Hu}
+\begin{itemize}
+  \setlength{\rightskip}{0pt plus 0.5em}
+  \item \textbf{ECA.} \cvEca{}
+    On \mbox{ToS-TextVQA} with \mbox{BLIP-2}, ECA raised final average accuracy from 31.76\% (\mbox{MoE-LoRA}) to \textbf{38.13\%} (\textbf{20.06\% relative gain}) and improved backward transfer from $-3.20$ to \textbf{+2.36}.
+    On the same benchmark with \mbox{LLaVA-v0}, ECA reached \textbf{22.61\%} final average accuracy versus \mbox{4.06\% for ModalPrompt}.\projectlink{https://snowball0823.github.io/ECA/}
+  \item \textbf{ToS Benchmarks.} Built four benchmarks to measure adaptation and forgetting as visual topics shift. Grouped images by their main topic while allowing secondary topics to recur.
+    \mbox{ToS-COCO Caption} and \mbox{ToS-VQAv2} test captioning and open-ended visual question answering across 10 topics each. \mbox{ToS-TextCaps} and \mbox{ToS-TextVQA} also require reading scene text across 9 topics each.
+\end{itemize}
 
-% Optional: keep this section only if there is enough space.
-% \vspace{-0.25cm}
-% \section{\faTrophy\ Selected Honors}
-% \datedline{\textit{\textbf{Second Place}}, Vehicle Re-identification Challenge, VCIP}{2019}
-% \datedline{\textit{\textbf{Meritorious Winner}}, Mathematical Contest in Modeling}{2018}
-% \datedline{\textit{\textbf{Bronze Medal}}, ACM International Collegiate Programming Contest, Qingdao Regional}{2017}
+\goodbreak
+\datedsubsection{\textbf{Institute of Automation, Chinese Academy of Sciences}, Beijing, China}{10/2020 -- 06/2021}
+\role{\textbf{Research Intern}}{National Laboratory of Pattern Recognition}
+\begin{itemize}
+  \item Proposed \textbf{DSAM} for vehicle re-identification. On \mbox{PKU-VD1-Large}, mAP rose from 65.02\% (softmax) to \textbf{75.43\%} (\textbf{16.01\% relative gain}). Ported RetinaFace and FaceBoxes to Huawei Cloud.
+\end{itemize}
+
+\datedsubsection{\textbf{Pensees}, Beijing, China}{10/2019 -- 04/2020}
+\role{\textbf{Algorithm Research Intern}}{Supervised by Shengmei Shen}
+\begin{itemize}
+  \item Fused global and part-level features for \textbf{vehicle re-identification} across cameras. Our team placed \textbf{second} in the VCIP 2019 Vehicle Re-Identification Challenge.
+\end{itemize}
+
+\datedsubsection{\textbf{Institute of Automation, Chinese Academy of Sciences}, Beijing, China}{07/2018 -- 07/2019}
+\role{\textbf{Research Intern}}{Intelligent System and Engineering Research Center}
+\begin{itemize}
+  \item Implemented \textbf{macro-actions} and debugged a StarCraft II reinforcement learning agent.
+    Tested the team's entry for the \textbf{AIIDE StarCraft AI Competition} and analyzed match results.
+\end{itemize}
+
+% Prefer breaking before the section's PDF bookmark when space is tight.
+\goodbreak
+\setstretch{1.02}
+\section{\faList\ Selected Publications}
+
+\begin{itemize}[itemsep=0.75em, endpenalty=10000]
+  \publication{https://arxiv.org/abs/2612.34892}
+    {\fontsize{10.55}{13.6}\selectfont PILOT: Parallel Domain Critics for Efficient Online Multitask Reinforcement Learning across Robots}
+    {Yuchen~Wang$^*$, \textbf{Jiangtao~Kong}$^*$, Yandong~Luo, Fujie~Zhang, Xiaochang~Li, Junzhou~Chen,
+     Hongjue~Zhao, Tianyi~Zhou, Chuhang~Zou, Lu~Gan, Huajie~Shao}
+    {submitted to RSS 2027}
+
+  \publication{https://arxiv.org/abs/2611.28616}
+    {Fast World Planner: Advantage-Aware Action-Chunk Policy for Online Planning}
+    {\textbf{Jiangtao~Kong}$^*$, Yuchen~Wang$^*$, Yandong~Luo, Rongchao~Xu, Guang~Wang,
+     Yanbing~Mao, Lu~Gan,~Tianyi~Zhou,~Huajie~Shao}
+    {NeurIPS 2026 Workshop, submitted to ICML 2027}
+
+  \publication{https://openreview.net/forum?id=UfiLIUtbSO}
+    {ECA: Efficient Continual Alignment for Open-Ended Image-to-Text Generation}
+    {\textbf{Jiangtao~Kong}, Peijun~Zhao, Chun-Fu~Chen, Youngwook~Do, Shaohan~Hu,
+     Tianyi~Zhou,~Huajie~Shao}
+    {ICML 2026}
+
+  \publication{https://arxiv.org/abs/2603.14392}
+    {WestWorld: A Knowledge-Encoded Scalable Trajectory World Model for Diverse Robotic Systems}
+    {Yuchen~Wang$^*$, \textbf{Jiangtao~Kong}$^*$, Sizhe~Wei, Xiaochang~Li, Haohong~Lin,
+     Hongjue~Zhao, Tianyi~Zhou,~Lu~Gan,~Huajie~Shao}
+    {ICML 2026 Spotlight}
+
+  \publication{https://openreview.net/forum?id=CFewUmgIIL}
+    {ODESteer: A Unified ODE-Based Steering Framework for LLM Alignment}
+    {Hongjue~Zhao$^*$, Haosen~Sun$^*$, \textbf{Jiangtao~Kong}, Xiaochang~Li, Qineng~Wang,
+     Liwei~Jiang, Qi~Zhu, Tarek~F.~Abdelzaher, Yejin~Choi, Manling~Li,~Huajie~Shao}
+    {ICLR 2026}
+
+  \publication{https://openreview.net/forum?id=FYe66NLDkO}
+    {YoooP: You Only Optimize One Prototype per Class for Non-Exemplar Incremental Learning}
+    {\textbf{Jiangtao~Kong}, Zhenyu~Zong, Tianyi~Zhou,~Huajie~Shao}
+    {TMLR 2025}
+
+  \publication{https://arxiv.org/html/2410.15372v1}
+    {Hybrid Memory Replay: Blending Real and Distilled Data for Class Incremental Learning}
+    {\textbf{Jiangtao~Kong}, Jiacheng~Shi, Ashley~Gao, Shaohan~Hu,
+     Tianyi~Zhou,~Huajie~Shao}
+    {arXiv 2024}
+\end{itemize}
+{\small $^*$Equal contribution.\par}
+
+\section{\faCogs\ Technical Skills}
+
+\begin{itemize}
+  \cvSkills
+\end{itemize}
+
+\section{\faHeartO\ Honors \& Awards}
+
+\datedline{\textit{\textbf{Second Place}}, Vehicle Re-identification Challenge, VCIP}{2019}
+\smallskip
+\datedline{\textit{\textbf{Meritorious Winner}}, Mathematical Contest in Modeling}{2018}
+\smallskip
+\datedline{\textit{\textbf{Bronze Medal}}, ACM International Collegiate Programming Contest, Qingdao Regional}{2017}
 
 \end{document}

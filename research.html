@@ -4,12 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Research | Jiangtao Kong</title>
-    <meta name="description" content="Jiangtao Kong's research in continual learning, LLM / MLLM alignment, world models, and model-based reinforcement learning, with ongoing work on continual RL for humanoid whole-body control.">
+    <meta name="description" content="Jiangtao Kong's research in continual learning, LLM / MLLM alignment, world models, and model-based and multitask reinforcement learning for robotics.">
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
     <meta name="theme-color" content="#080b10">
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261124a">
+    <link rel="stylesheet" href="assets/css/styles.css?v=20261224a">
   </head>
   <body>
     <header class="site-header">
@@ -37,7 +37,7 @@
               from non-stationary streams of data, tasks, and modalities while retaining
               previously acquired knowledge. My work spans computer vision and
               vision-language models, alongside research on world models and
-              model-based reinforcement learning.
+              reinforcement learning for robotics.
             </p>
             <div class="research-chip-row" aria-label="Research interests">
               <span>Continual Learning</span>
@@ -77,7 +77,7 @@
                 <div>
                   <a href="publications.html#eca">ECA · ICML 2026</a>
                   <a href="publications.html#yooop">YoooP · TMLR 2025</a>
-                  <a href="publications.html#hybrid-memory-replay">Hybrid Memory Replay · arXiv</a>
+                  <a href="publications.html#hybrid-memory-replay">Hybrid Memory Replay · arXiv 2024</a>
                 </div>
               </div>
             </article>
@@ -85,21 +85,21 @@
             <article class="research-theme-card primary">
               <h3>World Models &amp; Reinforcement Learning</h3>
               <p>
-                I study predictive models of environment dynamics and policy learning
-                for planning and control. The goal is to improve dynamics prediction
-                across robotic systems and learn policies that guide efficient
-                model-based planning.
+                I study how robots can predict the effects of their actions, plan
+                efficiently, and learn a shared policy across tasks without
+                interference between different robots.
               </p>
               <ul>
                 <li>Knowledge-encoded trajectory world models</li>
                 <li>Action-chunk policies for online planning</li>
-                <li>Planner-guided policy learning</li>
+                <li>Online multitask RL across robots</li>
               </ul>
               <div class="related-work">
                 <span>Related Work</span>
                 <div>
                   <a href="publications.html#westworld">WestWorld · ICML 2026 <strong>Spotlight</strong></a>
-                  <a href="publications.html#swan" data-swan-preview hidden>SWAN · NeurIPS 2026 Workshop</a>
+                  <a href="publications.html#swan" data-swan-preview hidden>SWAN · arXiv 2026 (full version)</a>
+                  <a href="publications.html#pilot">PILOT · arXiv 2026</a>
                 </div>
               </div>
             </article>
@@ -183,10 +183,11 @@
             </article>
             <article>
               <time>2026 - Present</time>
-              <h3>Model-Based Reinforcement Learning</h3>
+              <h3>Model-Based and Multitask Reinforcement Learning</h3>
               <p>
-                I developed action-chunk policies and planner-guided policy optimization
-                for efficient online planning with learned dynamics.
+                With SWAN, I studied how learned action sequences can speed up online planning.
+                With PILOT, I explored how to train one policy across robots while reducing
+                interference between tasks.
               </p>
             </article>
             <article>

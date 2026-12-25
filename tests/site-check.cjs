@@ -8,10 +8,14 @@ const http = require('node:http');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 
 const root = path.resolve(__dirname, '..');
+const publications = JSON.parse(fs.readFileSync(path.join(root, 'data/publications.json'), 'utf8'));
+const pilot = publications.find(paper => paper.id === 'pilot');
+const swan = publications.find(paper => paper.id === 'swan');
 const output = process.env.SITE_CHECK_OUTPUT || path.join(os.tmpdir(), 'snowball-site-check');
 const group = process.env.SITE_CHECK_GROUP || 'all';
 assert(['all', 'layout', 'gallery'].includes(group), 'SITE_CHECK_GROUP must be all, layout, or gallery');
 const pages = ['index', 'research', 'publications', 'photography', 'about'];
+const publicCV = '/resume/Snowball_Resume.pdf';
 const viewports = [
   [1920, 1080], [1440, 1000], [1440, 900], [1161, 900], [1160, 900],
   [1101, 900], [1100, 900], [1024, 900], [901, 900], [900, 900],
@@ -81,6 +85,10 @@ let browser;
       assert(layout.scrollWidth <= width + 1, `${name} ${width}: horizontal overflow`);
       assert.deepEqual(layout.clipped, [], `${name} ${width}: clipped text`);
       if (width === 1440 && height === 1000) {
+        // Include links inside the collapsed menu as well as the profile and footer.
+        const cvLinks = await page.locator('a').filter({ hasText: /^CV$/ }).evaluateAll(links => links.map(a => a.href));
+        const expectedCount = name === 'index' || name === 'about' ? 3 : 2;
+        assert.deepEqual(cvLinks, Array(expectedCount).fill(base + publicCV), `${name}: unexpected CV destination`);
         const links = await page.locator('a[href], img[src], link[href], script[src], source[srcset]').evaluateAll(elements => elements.map(e => e.href || e.src || e.srcset));
         for (const value of links) {
           if (!value) continue;
@@ -97,10 +105,29 @@ let browser;
         await toggle.click();
         assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
       }
+      if (name === 'index' || name === 'publications') {
+        const suffix = name === 'index' ? '-highlight' : '';
+        const card = page.locator('#swan' + suffix);
+        assert.deepEqual(await card.locator('.venue').allTextContents(), [swan.venue, swan.full_version_venue]);
+        assert.equal(swan.full_version_venue, 'arXiv 2026 (full version)');
+        assert.equal(swan.links.paper, 'https://arxiv.org/abs/2611.28616');
+        assert.equal(await card.getByRole('link', { name: 'Paper', exact: true }).getAttribute('href'), swan.links.paper);
+        assert.equal(await page.locator('#pilot' + suffix + ' .venue').innerText(), 'arXiv 2026');
+      }
       if (name === 'index') {
         const visibleNews = page.locator('.timeline-news-item:visible');
-        assert.equal(await visibleNews.count(), 6);
+        assert.equal(await visibleNews.count(), 7);
         const news = await visibleNews.allTextContents();
+        assert(news[0].includes(pilot.title));
+        assert.deepEqual(await page.locator('#news-pilot .news-venue, #news-swan-arxiv .news-venue').allTextContents(),
+          ['arXiv preprint', 'arXiv preprint']);
+        assert((await page.locator('#news-swan-arxiv').innerText()).includes('(full version)'));
+        assert.equal(await page.locator('#news-swan-arxiv .news-venue').getAttribute('href'), swan.links.paper);
+        assert.equal(await page.locator('#news-pilot a').getAttribute('href'), pilot.links.paper);
+        assert.equal(await page.locator('#pilot-highlight h3').innerText(), pilot.title);
+        assert.equal(await page.locator('#pilot-highlight .paper-role').innerText(), 'Co-first author');
+        assert.equal(await page.locator('#pilot-highlight .paper-links a').getAttribute('href'), pilot.links.paper);
+        assert.equal(await page.locator('#pilot-highlight img').getAttribute('src'), pilot.figure);
         assert(news.some(text => text.includes('ECA:')));
         assert(news.some(text => text.includes('WestWorld:') && text.includes('Spotlight')));
         assert.equal(await page.locator('.timeline-news-item[data-swan-preview]').count(), 2);
@@ -113,6 +140,8 @@ let browser;
         await toggle.click();
         assert.equal(await page.locator('[data-news-extra]:visible').count(), 0);
         assert.equal(await page.locator('.compact-experience article').count(), 5);
+        const pensees = page.locator('.compact-experience article').filter({ hasText: 'Pensees' });
+        assert.equal(await pensees.locator('.experience-role').innerText(), 'Algorithm Research Intern');
         assert((await page.locator('.doctoral-experience').innerText()).includes('William & Mary'));
         if ((width === 1440 && height === 1000) || (width === 390 && height === 844)) {
           await page.locator('.compact-experience').screenshot({ path: path.join(output, `experience-${width}.png`) });
@@ -125,6 +154,21 @@ let browser;
           await figure.scrollIntoViewIfNeeded();
           await figure.evaluate(image => image.decode());
           assert(await figure.evaluate(image => image.naturalWidth > 0));
+        }
+        if ((width === 1440 && height === 1000) || (width === 390 && height === 844)) {
+          await page.locator('#swan-highlight').screenshot({ path: path.join(output, `swan-${width}.png`) });
+        }
+      }
+      if (name === 'research') {
+        const related = page.locator('.research-theme-card .related-work');
+        assert.equal(await related.locator('a[href$="#swan"]').innerText(), 'SWAN · ' + swan.full_version_venue);
+        assert.equal(await related.locator('a[href$="#pilot"]').innerText(), 'PILOT · ' + pilot.venue);
+        if (width > 900) {
+          const tops = await related.evaluateAll(items => items.map(item => item.getBoundingClientRect().top));
+          assert(Math.max(...tops) - Math.min(...tops) <= 1, `Related Work misaligned at ${width}px`);
+        }
+        if (width === 901 || (width === 1440 && height === 1000)) {
+          await page.locator('.research-theme-grid').screenshot({ path: path.join(output, `themes-${width}.png`) });
         }
       }
       if (name === 'photography') {
@@ -146,10 +190,24 @@ let browser;
       }
       if (name === 'publications' && width === 1440 && height === 1000) {
         await page.locator('.publication-year-group').last().screenshot({ path: path.join(output, 'earlier-desktop.png') });
-        const swan = JSON.parse(fs.readFileSync(path.join(root, 'data/publications.json'), 'utf8'))[0];
+        assert.deepEqual(await page.locator('[aria-labelledby="pub-earlier"] .venue').allTextContents(),
+          ['arXiv 2020', 'VCIP 2019', 'ICIP 2019']);
+        assert.deepEqual(await page.locator('#lens .paper-links a').allTextContents(), ['Paper']);
+        assert.equal(await page.locator('#lens .paper-links a').getAttribute('href'), 'https://openreview.net/forum?id=cGDwTgnJIR');
+        assert.equal(pilot.links.paper, 'https://arxiv.org/abs/2612.34892');
+        assert.equal(await page.locator('#pilot h4').innerText(), pilot.title);
+        assert.equal(await page.locator('#pilot .venue').innerText(), pilot.venue);
+        assert.equal(await page.locator('#pilot .paper-links a').getAttribute('href'), pilot.links.paper);
+        assert.equal(await page.locator('#pilot .publication-authors strong').innerText(), 'Jiangtao Kong');
+        assert.deepEqual(pilot.equal_contributors, ['Yuchen Wang', 'Jiangtao Kong']);
+        const authors = pilot.authors.map(name => pilot.equal_contributors.includes(name) ? name + '*' : name);
+        assert.equal(await page.locator('#pilot .publication-authors').textContent(), authors.join(', '));
         assert.equal(await page.locator('#swan h4').innerText(), swan.title);
         assert(swan.title.startsWith('Fast World Planner:'));
-        assert.equal(await page.locator('#swan sup').allTextContents().then(items => items.join('')), '**\u2020\u2020\u2020');
+        assert.equal(await page.locator('.publication-note').innerText(), '* indicates equal contribution.');
+        assert.deepEqual(await page.locator('#swan sup').allTextContents(), ['*', '*']);
+        const authorMarks = await page.locator('.publication-authors sup').allTextContents();
+        assert(authorMarks.every(mark => mark === '*'), 'Unexpected publication author marker');
       }
       assert.deepEqual(errors, [], `${name} ${width}: browser or resource errors`);
       report.views.push({ page: name, width, height, passed: true });
@@ -161,6 +219,9 @@ let browser;
 
   for (const reference of references) {
     const url = new URL(reference, base);
+    if (url.pathname.startsWith('/resume/')) {
+      assert.equal(url.pathname, publicCV, `Unexpected resume file linked: ${reference}`);
+    }
     assert(fs.existsSync(path.join(root, decodeURIComponent(url.pathname))), `Missing file: ${reference}`);
     if (url.hash && pageIds.has(url.pathname)) assert(pageIds.get(url.pathname).includes(decodeURIComponent(url.hash.slice(1))), `Missing anchor: ${reference}`);
     report.internalLinks.push(reference);

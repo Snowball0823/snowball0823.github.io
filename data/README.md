@@ -76,12 +76,10 @@ This run's reports and screenshots are in
   entry, but are distinct versions. Do not imply that the full version is the
   accepted workshop paper.
 - Keep Jiangtao Kong first and Yuchen Wang second, both marked `*` for equal
-  contribution. Lu Gan, Tianyi Zhou, and Huajie Shao have `†` for co-advising.
-  Preserve the homepage's first-author wording.
-- `links.arxiv` is https://arxiv.org/abs/2611.28616, publicly verified on
-  2026-11-24. Both publication cards label it `arXiv (full version)`.
-- `links.paper` remains null until the shorter workshop version has a public
-  link. Do not use the full arXiv preprint as its substitute.
+  contribution. Preserve the homepage's first-author wording.
+- Both publication cards show `NeurIPS 2026 Workshop` and
+  `arXiv 2026 (full version)`. Their Paper button uses `links.paper`,
+  https://arxiv.org/abs/2611.28616, for the full version only.
 - Separate November News entries announce the full arXiv preprint and the
   workshop acceptance. Only the preprint announcement links to arXiv; the
   workshop announcement retains the project link.
@@ -89,11 +87,19 @@ This run's reports and screenshots are in
   supplied. The project URL comes from the manuscript.
 - The older October project introduction was consolidated into the November
   preprint announcement. Keep the project link there rather than adding a third
-  SWAN announcement. News defaults to six entries, including ECA and WestWorld;
+  SWAN announcement. News defaults to seven entries, including PILOT, ECA and WestWorld;
   older entries remain under Show More.
 - `assets/images/figures/swan-pipeline.png` is Figure 2 from page 4 of
   `ICLR_SWAN.pdf`, exported on white at 450 dpi (2513 x 844 pixels). The PDF crop
   is (105, 578, 507, 713) in PDF points. The source manuscript is not copied here.
+
+## PILOT
+
+- The paper title and author order follow https://arxiv.org/abs/2612.34892.
+  Yuchen Wang and Jiangtao Kong share first authorship. Use the preprint as
+  the Paper link, not as evidence of conference acceptance.
+- `assets/images/figures/pilot-pipeline.png` is Figure 2 from page 4 of v1,
+  rendered at 432 dpi from PDF bounds (106, 529, 506, 713) in points.
 
 ## Lens
 
@@ -102,4 +108,9 @@ This run's reports and screenshots are in
 - Publication grouping uses TMLR 2026. The official index lists July 2026:
   https://jmlr.org/tmlr/papers/
 - Official paper: https://openreview.net/forum?id=cGDwTgnJIR
-- Keep the 2024 arXiv link as an additional version, not a second publication.
+- Show only the official TMLR Paper link on the publication card.
+
+## Earlier
+
+Keep the shared Earlier group, with a year on every venue label:
+DSAM (arXiv 2020), VCIP 2019 and ICIP 2019.

@@ -1,0 +1,19 @@
+\newcommand{\jobtarget}{Seeking a full-time \textbf{Machine Learning Engineer} role in reinforcement learning, robotics, or multimodal AI.}
+\renewcommand{\cvInterests}{Reinforcement Learning, Robot Learning, Multimodal LLMs, Computer Vision, Continual Learning}
+\renewcommand{\cvWestWorld}{Proposed a \textbf{trajectory world model} with kinematic tree embeddings and a system-aware mixture of experts.
+  After \textbf{pretraining on data from 89 environments}, WestWorld achieved \textbf{38--50\% lower normalized MSE} than TrajWorld on 100-step zero-shot forecasts for three unseen systems.
+  Distilled the model and fine-tuned it in simulation for \textbf{MPPI control} on a physical \mbox{Unitree Go1}.}
+\renewcommand{\cvSwan}{Proposed a \textbf{model-based RL framework} for faster online planning. An \textbf{MFA action-chunk policy} learns the multimodal proposals of \textbf{\mbox{k-MPPI}}, and Advantage-Guided Proposal Optimization (\textbf{APO}) reuses rollout scores to improve the training target.
+  Achieved \textbf{13.9\% higher mean return} than PO-MPC on HumanoidBench with \textbf{50\% fewer MPPI iterations}.
+  The controller averaged \textbf{308~Hz on an RTX~5090} and transferred \textbf{zero-shot} to a \mbox{Unitree Go2} for velocity tracking.}
+\renewcommand{\cvPilot}{Proposed \textbf{Parallel Domain Critics} for \textbf{online multitask RL} across robots. Batched updates to domain-specific critics to train a shared policy.
+  PILOT matched BRC's final score \textbf{4.2$\times$ faster} on 200 MMBench tasks and MR.Q's \textbf{6.0$\times$ faster} on 15 robotics tasks.
+  Built a \textbf{Python/C++ inference interface} and validated closed-loop control on the \mbox{Unitree G1} and Go2 in simulation.}
+\renewcommand{\cvTrackingGoal}{Comparing training time and sample efficiency across planners that use a learned world model or parallel simulations to evaluate action sequences.}
+\renewcommand{\cvYoooP}{Proposed an exemplar-free method for class-incremental learning that replays \textbf{one prototype per class}.
+  Implemented \textbf{mini-batch attentional mean shift} to locate dense clusters and refined each prototype by optimizing cosine similarity with same-class features.}
+\renewcommand{\cvEca}{Proposed a \textbf{parameter-efficient method} for continual alignment of pretrained multimodal LLMs as visual topics change.
+  Updated BLIP-2's Q-Former with \ecaModules{} without storing past images.}
+\renewcommand{\cvSkills}{\languageSkills
+  \skill{ML Engineering}{Model distillation, parameter-efficient fine-tuning, benchmark design}
+  \simulationSkills\robotSkills}
