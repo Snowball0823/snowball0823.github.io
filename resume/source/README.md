@@ -65,8 +65,9 @@ make -C resume/source mle         # resume/Snowball_Resume_MLE.pdf
 ```
 
 After each successful application build, the PDF moves from `build/` to
-`resume/`. These five PDFs may contain a phone number and are ignored by Git.
-Do not force-add them or upload the whole working directory to a web host.
+`resume/`. Commit these five PDFs for direct download from GitHub. The website
+links only to the default English CV, but anyone can download the application
+PDFs from the public repository, including any phone number printed in them.
 Only `make en` (or the default build) updates the website's `Snowball_Resume.pdf`.
 
 The build prefers a local TinyTeX installation in `resume/.tools/TinyTeX/`.
@@ -127,7 +128,7 @@ Unrelated template examples and the sample avatar were removed without backups.
 The four original personal drafts are retained locally in
 `resume/.archive/2026-10-26/`; they are not additional maintained versions.
 That archive, the local toolchain, and intermediate `source/build/` output are
-ignored by Git, as are the five application PDFs under `resume/`.
+ignored by Git, along with `application.local.tex` and annotated drafts.
 
 Building updates the local final PDFs but does not commit, push, or deploy them.
 Review the PDF, then commit its source changes together with the final PDF and

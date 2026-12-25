@@ -43,10 +43,14 @@ assets/images/photography/gallery/
 *.raw
 *.heic
 
-# Application PDFs can include a personal phone number. Only the original
-# English and Chinese PDFs are tracked.
+# Allow the maintained resume variants, but keep drafts and annotated copies local.
 /resume/Snowball_Resume_*.pdf
 !/resume/Snowball_Resume_ZH.pdf
+!/resume/Snowball_Resume_General_App.pdf
+!/resume/Snowball_Resume_Robotics.pdf
+!/resume/Snowball_Resume_RL.pdf
+!/resume/Snowball_Resume_CL.pdf
+!/resume/Snowball_Resume_MLE.pdf
 
 # Resume tools, intermediate build files, and original personal drafts (local only).
 /resume/.tools/
